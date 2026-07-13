@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספריית תכנים | SequelCare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#153e7b;
+    --navy-dark:#0d2a57;
+    --navy-light:#e8edf7;
+    --orange:#ff9441;
+    --orange-dark:#e87d28;
+    --teal:#00ccc1;
+    --teal-dark:#00a89e;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#1c2b45;
+    --muted:#6b7a94;
+    --radius:18px;
+    --shadow: 0 6px 24px rgba(21,62,123,0.10);
+    --shadow-hover: 0 14px 32px rgba(21,62,123,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Heebo', sans-serif;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(0,204,193,0.08), transparent 40%),
+      radial-gradient(circle at 0% 100%, rgba(255,148,65,0.08), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+  }
+  .topbar{
+    background:linear-gradient(120deg, var(--navy) 0%, var(--navy-dark) 100%);
+    padding:22px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 4px 18px rgba(13,42,87,0.25);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-logo{
+    height:34px;
+    display:block;
+    background:#fff;
+    padding:6px 10px;
+    border-radius:10px;
+  }
+  .brand-text{color:#fff;}
+  .brand-text span{
+    display:block;
+    font-size:13px;
+    color:#b9c9ea;
+    font-weight:500;
+  }
+  .back-btn{
+    display:none;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    color:#fff;
+    padding:9px 18px;
+    border-radius:100px;
+    cursor:pointer;
+    font-family:'Heebo',sans-serif;
+    font-size:14.5px;
+    transition:.2s;
+  }
+  .back-btn:hover{background:rgba(255,255,255,0.22);}
+  .back-btn svg{width:16px;height:16px;}
+
+  main{
+    max-width:1180px;
+    margin:0 auto;
+    padding:38px 28px 80px;
+  }
+
+  /* ---------- HOME VIEW ---------- */
+  .hero{
+    text-align:center;
+    margin-bottom:38px;
+  }
+  .hero h2{
+    font-family:'Rubik',sans-serif;
+    font-size:30px;
+    font-weight:800;
+    color:var(--navy-dark);
+    margin:0 0 8px;
+  }
+  .hero p{
+    color:var(--muted);
+    font-size:15.5px;
+    max-width:560px;
+    margin:0 auto;
+  }
+
+  .intro-card{
+    background:linear-gradient(115deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    color:#fff;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    margin-bottom:36px;
+    transition:.25s;
+    position:relative;
+    overflow:hidden;
+  }
+  .intro-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 90% -20%, rgba(0,204,193,0.35), transparent 55%);
+  }
+  .intro-card:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px);}
+  .intro-icon{
+    width:56px;height:56px;flex:none;
+    border-radius:16px;
+    background:rgba(255,255,255,0.14);
+    display:flex;align-items:center;justify-content:center;
+    z-index:1;
+  }
+  .intro-icon svg{width:30px;height:30px;stroke:var(--teal);}
+  .intro-body{z-index:1;flex:1;}
+  .intro-body .tag{
+    font-size:12px;
+    color:var(--teal);
+    font-weight:600;
+    letter-spacing:.4px;
+    margin-bottom:4px;
+  }
+  .intro-body h3{
+    margin:0 0 4px;
+    font-family:'Rubik',sans-serif;
+    font-size:18.5px;
+  }
+  .intro-body p{
+    margin:0;
+    font-size:13.5px;
+    color:#c7d4ec;
+  }
+  .intro-arrow{z-index:1;flex:none;}
+  .intro-arrow svg{width:20px;height:20px;stroke:#fff;transform:scaleX(-1);}
+
+  .domains-label{
+    font-family:'Rubik',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    color:var(--navy);
+    margin:0 0 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .domains-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(to left, rgba(21,62,123,0.18), transparent);
+  }
+
+  .domain-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  @media (max-width:900px){ .domain-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .domain-grid{grid-template-columns:1fr;} }
+
+  .domain-card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:24px 22px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:.25s;
+    border:1px solid rgba(21,62,123,0.06);
+    position:relative;
+    overflow:hidden;
+  }
+  .domain-card:hover{
+    box-shadow:var(--shadow-hover);
+    transform:translateY(-4px);
+    border-color:rgba(0,204,193,0.35);
+  }
+  .domain-card .icon-wrap{
+    width:56px;height:56px;
+    border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+    background:linear-gradient(145deg, #1c4a91, var(--navy-dark));
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.25), 0 6px 14px rgba(21,62,123,0.35);
+  }
+  .domain-card .icon-wrap svg{width:32px;height:32px;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.18));}
+  .domain-card h3{
+    font-family:'Rubik',sans-serif;
+    font-size:16.5px;
+    font-weight:700;
+    margin:0 0 6px;
+    color:var(--text);
+    line-height:1.35;
+  }
+  .domain-card .count{
+    font-size:13px;
+    color:var(--muted);
+  }
+  .domain-card .count b{color:var(--orange-dark);}
+  .domain-card .corner-dot{
+    position:absolute; top:18px; left:18px;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--teal);
+    opacity:.7;
+  }
+
+  /* ---------- UNITS VIEW ---------- */
+  .view{display:none;}
+  .view.active{display:block;}
+
+  .domain-header{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:28px;
+  }
+  .domain-header .icon-wrap{
+    width:62px;height:62px;flex:none;
+    border-radius:18px;
+    background:linear-gradient(145deg, #1c4a91, var(--navy-dark));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.25), 0 8px 18px rgba(21,62,123,0.35);
+  }
+  .domain-header .icon-wrap svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.18));}
+  .domain-header h2{
+    font-family:'Rubik',sans-serif;
+    font-size:25px;
+    font-weight:800;
+    margin:0 0 4px;
+    color:var(--navy-dark);
+  }
+  .domain-header p{margin:0;color:var(--muted);font-size:14px;}
+
+  .unit-list{display:flex;flex-direction:column;gap:14px;}
+  .unit-row{
+    background:var(--card);
+    border-radius:16px;
+    padding:18px 22px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    gap:18px;
+    border-right:4px solid var(--teal);
+    transition:.2s;
+  }
+  .unit-row:hover{box-shadow:var(--shadow-hover);}
+  .unit-index{
+    font-family:'Rubik',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    color:var(--orange-dark);
+    background:#fff2e6;
+    width:34px;height:34px;flex:none;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .unit-name{
+    flex:1;
+    font-weight:600;
+    font-size:15.5px;
+    color:var(--text);
+  }
+  .unit-actions{display:flex;gap:10px;flex:none;}
+  .btn{
+    border:none;
+    border-radius:100px;
+    padding:9px 16px;
+    font-family:'Heebo',sans-serif;
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;align-items:center;gap:6px;
+    transition:.2s;
+    white-space:nowrap;
+  }
+  .btn svg{width:15px;height:15px;}
+  .btn-explain{
+    background:var(--navy-light);
+    color:var(--navy);
+  }
+  .btn-explain:hover{background:#d9e3f5;}
+  .btn-comps{
+    background:var(--teal);
+    color:#04302d;
+  }
+  .btn-comps:hover{background:var(--teal-dark); color:#fff;}
+
+  /* ---------- MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(13,25,50,0.55);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;justify-content:center;
+    z-index:100;
+    padding:20px;
+  }
+  .overlay.active{display:flex;}
+  .modal{
+    background:#fff;
+    border-radius:20px;
+    max-width:560px;
+    width:100%;
+    max-height:80vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    animation:pop .22s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal-head{
+    padding:22px 26px;
+    background:linear-gradient(120deg, var(--navy), var(--navy-dark));
+    color:#fff;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .modal-head .tag{
+    font-size:11.5px;
+    color:var(--teal);
+    font-weight:700;
+    letter-spacing:.4px;
+    margin-bottom:6px;
+  }
+  .modal-head h3{
+    font-family:'Rubik',sans-serif;
+    margin:0;
+    font-size:18px;
+    line-height:1.4;
+  }
+  .modal-close{
+    background:rgba(255,255,255,0.15);
+    border:none;
+    color:#fff;
+    width:30px;height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    flex:none;
+    font-size:16px;
+    line-height:1;
+  }
+  .modal-close:hover{background:rgba(255,255,255,0.28);}
+  .modal-body{
+    padding:24px 26px;
+    overflow-y:auto;
+    font-size:15px;
+    line-height:1.75;
+    color:var(--text);
+  }
+  .comps-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .comps-list li{
+    background:var(--bg);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:14.5px;
+  }
+  .comps-list li.section{
+    background:linear-gradient(120deg, var(--navy), var(--navy-dark));
+    color:#fff;
+    font-family:'Rubik',sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    letter-spacing:.3px;
+    padding:10px 16px;
+    margin-top:6px;
+  }
+  .comps-list li.section:first-child{margin-top:0;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="data:image/png;base64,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" alt="SequelCare">
+    <div class="brand-text">
+      <span>ספריית תכנים</span>
+    </div>
+  </div>
+  <button class="back-btn" id="backBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    חזרה לכל התחומים
+  </button>
+</div>
+
+<main>
+  <!-- HOME VIEW -->
+  <div class="view active" id="homeView">
+    <div class="hero">
+      <h2>ספריית התכנים של My Sequel Care</h2>
+      <p>כל התחומים, היחידות והרכיבים של האפליקציה — במקום אחד, מאורגן ונגיש.</p>
+    </div>
+
+    <div class="intro-card" id="introCard">
+      <div class="intro-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </div>
+      <div class="intro-body">
+        <div class="tag">יחידת פתיחה</div>
+        <h3>כללי — יחידה פותחת: מתחילים יחד</h3>
+        <p>שאלון היכרות להערכה ראשונית של תפקודי חיים, המהווה בסיס לתוכנית השיקום</p>
+      </div>
+      <div class="intro-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </div>
+    </div>
+
+    <div class="domains-label">6 תחומי התוכן</div>
+    <div class="domain-grid" id="domainGrid"></div>
+  </div>
+
+  <!-- UNITS VIEW -->
+  <div class="view" id="unitsView">
+    <div class="domain-header">
+      <div class="icon-wrap" id="unitsIcon"></div>
+      <div>
+        <h2 id="unitsTitle"></h2>
+        <p id="unitsSubtitle"></p>
+      </div>
+    </div>
+    <div class="unit-list" id="unitList"></div>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="tag" id="modalTag"></div>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const RAW_DATA = [{"domain": "כללי- יחידה פותחת", "units": [{"name": "מתחילים יחד", "explain": "שאלון היכרות להערכה ראשונית של תפקודי חיים, המהווה בסיס לתוכנית שיקום", "comps": ["מתחילים יחד- ברוכים הבאים לאפליקציית \"דיור חכם\"", "חלק א'- ניהול מחלה והחלמה- תרגול", "חלק ב'- תפקודי יומיום- תרגול", "חלק ג'- אורח חיים בריא- תרגול", "חלק ד'- תקשורת ויחסים בין-אישיים- תרגול", "חלק ה'- עיסוק משמעותי- תרגול", "חלק ו'- שילוב והשתתפות בקהילה- תרגול", "סיכום יחידת מתחילים יחד"]}]}, {"domain": "ניהול מחלה והחלמה", "units": [{"name": "מהי מחלה נפשית ומהי החלמה?", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לפתח הבנה של ההתמודדות הנפשית ושל משמעות ההחלמה. היחידה עוסקת בהשפעת הקשיים הנפשיים על תחומי החיים השונים ומציגה את ההחלמה כתהליך אישי של למידה, הסתגלות ובניית חיים בעלי משמעות.", "comps": ["חלק א'", "מהי מחלה נפשית? (תוכן חינוכי)", "חלק ב'", "מהי החלמה? (תוכן חינוכי)", "ההחלמה שלי – איך היא נראית עבורי היום?"]}, {"name": "החלמה אישית", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות להכיר את מושג ההחלמה האישית ולבחון כיצד ניתן לבנות חיים בעלי משמעות לצד ההתמודדות הנפשית. היחידה מעודדת התבוננות בערכים, מטרות, תחושת שייכות ותחומי חיים המקדמים תקווה, מסוגלות וצמיחה אישית.", "comps": ["החלמה אישית (תוכן חינוכי)", "מרכיבי ההחלמה האישית שלי (תרגיל)"]}, {"name": "וויסות וניהול סימפטומים", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לפתח מודעות לסימפטומים ולמצבים מעוררים (טריגרים) כחלק מניהול המחלה. היחידה עוסקת בזיהוי סימפטומים, זיהוי טריגרים וביצוע מעקב שיטתי לצורך זיהוי דפוסים ובחירת דרכי התמודדות מתאימות.", "comps": ["חלק א'", "וויסות וניהול סימפטומים (תוכן חינוכי)", "וויסות וניהול סימפטומים (תרגיל)", "חלק ב'", "וויסות וניהול סימפטומים (תוכן חינוכי)", "וויסות וניהול סימפטומים (תרגיל)", "חלק ג'", "וויסות וניהול סימפטומים (תוכן חינוכי)"]}, {"name": "שיטות וויסות", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות להכיר ולתרגל שיטות וויסות בסיסיות להתמודדות עם מצבי הצפה, מתח ועוררות רגשית. היחידה כוללת תרגול של נשימות, כיווץ ושחרור שרירים וקרקוע.", "comps": ["חלק א'", "מהן שיטות וויסות? (תוכן חינוכי)", "בדיקה עצמית – הסטת קשב מווסתת או הימנעות? (תרגיל)", "חלק ב'", "מהן טכניקות וויסות גופניות? (תוכן חינוכי)", "טכניקת וויסות והרגעה-נשימות (תוכן חינוכי)", "טכניקת וויסות והרגעה- כיווץ ושחרור שרירים (תוכן חינוכי)", "טכניקת וויסות והרגעה- קרקוע- התמקדות בחושים (תוכן חינוכי)"]}, {"name": "סטיגמה עצמית", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לזהות את השפעת הסטיגמה העצמית על תפיסת העצמי, תחושת המסוגלות וההשתתפות בקהילה. היחידה עוסקת גם בגיבוש סיפור אישי רחב ומאוזן, שבו ההתמודדות הנפשית היא חלק מהזהות – אך אינה מגדירה את האדם כולו.", "comps": ["חלק א'", "מהי סטיגמה עצמית? (תוכן חינוכי)", "זיהוי סטיגמה עצמית (תרגיל)", "חלק ב'", "קשר עם הקהילה כדרך להפחתת סטיגמה (תוכן חינוכי)", "הסיפור שלי (תרגיל)", "חלק ג'", "סטיגמה עצמית- אתגור עצמי ובחירה בשיתוף (תוכן חינוכי)", "מתי נכון לי לשתף? (תרגיל)"]}, {"name": "היענות וניהול טיפול תרופתי", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לחזק את ההבנה של תפקיד הטיפול התרופתי בתהליך ההחלמה. היחידה עוסקת בהיענות לטיפול בהווה, בבניית שגרת נטילת תרופות ובפיתוח מיומנויות לניהול מלאי התרופות באופן עצמאי.", "comps": ["חלק א'", "תרופות והיענות לטיפול תרופתי (תוכן חינוכי)", "בדיקת היעינות לטיפול תרופתי (תרגיל)", "בדיקת היכרות עם התרופות שלי (תרגיל)", "חלק ב'", "ניהול תרופות (תוכן חינוכי)", "ניהול תרופות - שלב 1 (תרגיל)", "חלק ג'", "ניהול תרופות (תוכן חינוכי)", "ניהול תרופות - שלב 2 (תרגיל)"]}, {"name": "התרופות האישיות שלי", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לזהות את ה\"תרופות האישיות\" התומכות בתהליך ההחלמה ובניהול החיים. היחידה מעודדת זיהוי של פעילויות, הרגלים ומשאבים אישיים, אשר לצד הטיפול התרופתי תומכים בהחלמה, בשמירה על איזון ובהתמודדות.", "comps": ["התרופות האישיות שלי (Personal Medicine) (תוכן חינוכי)", "התרופות האישיות שלי (תרגיל)"]}, {"name": "שיחה מול גורמים רפואיים", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לפתח תקשורת פעילה ומקדמת מול גורמים רפואיים. היחידה עוסקת בהכנה לפגישה רפואית, הצגת צרכים וקשיים, שאילת שאלות והשתתפות בקבלת החלטות הנוגעות לטיפול.", "comps": ["שיחה מול גורמים רפואיים (תוכן חינוכי)", "הכנה לפגישה רפואית (תרגיל)", "סיכום פגישה רפואית (תרגיל)"]}, {"name": "זיהוי סימני הישנות ובניית תכנית ביטחון אישית", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לזהות סימני אזהרה מוקדמים להחמרה במצב הנפשי ולבנות תוכנית ביטחון אישית. היחידה עוסקת בזיהוי סימני הישנות, בהגדרת דרכי התמודדות ובתכנון צעדים לפנייה לעזרה בעת הצורך.", "comps": ["זיהוי סימני הישנות ובניית תכנית ביטחון אישית (תוכן חינוכי)", "תכנית הביטחון האישית שלי (תרגיל)"]}]}, {"domain": "תפקוד יומיומי", "units": [{"name": "מפה יומית – סדר יום", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לבנות סדר יום מותאם אישית באמצעות יצירת עוגנים קבועים ואיזון בין משימות, מחויבויות ופעילויות מהנות. היחידה כוללת תכנון, התנסות ורפלקציה על ניהול היום.", "comps": ["חלק א'", "בניית עוגנים ושגרה בסיסית (תוכן חינוכי)", "זיהוי ה\"עוגנים\" שלי (תרגיל)", "חלק ב'", "איזון בין צריך/ה לרוצה בשגרת היומיום (תוכן חינוכי)", "איזון בין \"צריך/ה\" ל\"רוצה\" ושילובן (תרגיל)", "חלק ג'- סיכום", "מפה יומית – סדר יום- איך היה לך? (תוכן חינוכי)", "איך היה לך? (תרגיל)"]}, {"name": "טיפוח והיגיינה  – הבסיס היומי", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לחזק ולתחזק הרגלי טיפוח והיגיינה כחלק משגרת החיים. היחידה עוסקת בפעולות טיפוח לאורך היום: בבוקר, לפני יציאה מהבית ובסיום היום – וניתן להשתמש בה באופן יומי לצורך מעקב, חיזוק וביסוס הרגלים.", "comps": ["שלב 1", "טיפוח והיגיינה – הבסיס היומי (תוכן חינוכי)", "טיפוח והיגיינה – הבסיס היומי (תרגיל)", "שלב 2", "טיפוח והיגיינה – הבסיס היומי (תוכן חינוכי)", "טיפוח והיגיינה – הבסיס היומי (תרגיל)", "שלב 3- סיכום", "טיפוח והיגיינה – הבסיס היומי (תוכן חינוכי)", "טיפוח והיגיינה – הבסיס היומי (תרגיל)"]}, {"name": "טיפוח והיגיינה – מעקב שבועי", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לבחון פעם בשבוע את הרגלי הטיפוח וההיגיינה שלו.ה, לזהות דפוסי התמדה ואתגרים, לעקוב אחר פעולות הטיפוח השוטפות, ביצוע פעולות תקופתיות הדורשות התארגנות נוספת ורפלקציה.", "comps": ["שלב 1", "טיפוח והיגיינה – מעקב שבועי (תוכן חינוכי)", "טיפוח והיגיינה – מעקב שבועי (תרגיל)", "שלב 2", "טיפוח והיגיינה – מעקב שבועי (תוכן חינוכי)", "טיפוח והיגיינה – מעקב שבועי (תרגיל)", "שלב 3- סיכום", "טיפוח והיגיינה – מעקב שבועי (תוכן חינוכי)", "טיפוח והיגיינה – מעקב שבועי (תרגיל)"]}, {"name": "הבית שלי – יוצרים מרחב נעים", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות ליצור מרחב מגורים נעים ומאורגן באמצעות התנסות מודרכת בארגון אזור נבחר בבית. היחידה כוללת בחירת משימה מותאמת, שימוש בשיטת \"שלושת הסלים\" ורפלקציה.", "comps": ["חלק א'", "הבית שלי – יוצרים מרחב נעים (תוכן חינוכי)", "הבית שלי – יוצרים מרחב נעים (תרגיל)", "חלק ב'", "הבית שלי – יוצרים מרחב נעים (תוכן חינוכי)", "הבית שלי – יוצרים מרחב נעים (תרגיל)", "חלק ג'", "הבית שלי – יוצרים מרחב נעים (תוכן חינוכי)", "הבית שלי – יוצרים מרחב נעים (תרגיל)"]}, {"name": "עצמאות במטבח - מהתכנון ועד הצלחת", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לחזק עצמאות במטבח באמצעות התנסות מודרכת בהכנת ארוחה. היחידה כוללת: (1) תכנון וארגון, (2) בטיחות, (3) הכנה לפי שלבים (4) ניקיון וסידור, לצד רפלקציה על ההתנסות.", "comps": ["לפני הארוחה - שלב 1", "עצמאות במטבח - מהתכנון ועד הצלחת (תוכן חינוכי)", "עצמאות במטבח - מהתכנון ועד הצלחת (תרגיל)", "לפני הארוחה - שלב 2", "עצמאות במטבח - מהתכנון ועד הצלחת (תוכן חינוכי)", "עצמאות במטבח - מהתכנון ועד הצלחת (תרגיל)", "לפני הארוחה - שלב 3", "עצמאות במטבח - מהתכנון ועד הצלחת (תוכן חינוכי)", "עצמאות במטבח - מהתכנון ועד הצלחת (תרגיל)", "אחרי הארוחה - שלב 4", "עצמאות במטבח - מהתכנון ועד הצלחת (תוכן חינוכי)", "עצמאות במטבח - מהתכנון ועד הצלחת (תרגיל)", "אחרי הארוחה - שלב 5 - סיכום", "עצמאות במטבח - מהתכנון ועד הצלחת (תוכן חינוכי)", "עצמאות במטבח - מהתכנון ועד הצלחת (תרגיל)"]}, {"name": "ניהול תרופות", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לחזק ולתחזק את ניהול הטיפול התרופתי לאורך זמן. היחידה עוסקת בבחינת שגרת נטילת התרופות ובניהול מלאי התרופות, וניתן להשתמש בה באופן תקופתי לצורך מעקב ועדכון.", "comps": ["חלק א'", "ניהול תרופות (תוכן חינוכי)", "ניהול תרופות - שלב 1 (תרגיל)", "חלק ב'", "ניהול תרופות (תוכן חינוכי)", "ניהול תרופות - שלב 2 (תרגיל)"]}]}, {"domain": "אורח חיים בריא", "units": [{"name": "דאגה לבריאות פיזית", "explain": "כיחידה הראשונה בפרק, מטרתה לסייע למקבל.ת השירות לחזק את האחריות והמעורבות בניהול הבריאות הפיזית, באמצעות מעקב רפואי, זיהוי חסמים לביצוע בדיקות ומעקבים, ובחינה ראשונית של הרגלי חיים התומכים בבריאות– תזונה, פעילות ושינה.", "comps": ["חלק א'", "דאגה לבריאות פיזית (תוכן חינוכי)", "בדיקת המעקבים הרפואיים שלי (תרגיל)", "חלק ב'", "דאגה לבריאות פיזית (תוכן חינוכי)", "מה מקשה עליי? (תרגיל)", "חלק ג'", "דאגה לבריאות פיזית (תוכן חינוכי)", "הרגלי הבריאות שלי ביום-יום (תרגיל)"]}, {"name": "הגברת מודעות לתזונה מאוזנת ובריאה", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לפתח מודעות לתזונה מאוזנת בסיסית ולבחון את דפוסי התזונה שלו.ה. היחידה עוסקת בשגרת ארוחות, בהיכרות עם קשת התזונה וצלחת מאוזנת, ובפיתוח הרגלים התומכים בתכנון, קניות ובישול.", "comps": ["חלק א'", "הגברת מודעות לתזונה מאוזנת ובריאה תוכן חינוכי)", "מיפוי שגרת האכילה שלי (תרגיל)", "חלק ב'", "הגברת מודעות לתזונה מאוזנת ובריאה (תוכן חינוכי)", "בונים צלחת מאוזנת (תרגיל)", "חלק ג'", "הגברת מודעות לתזונה מאוזנת ובריאה (תוכן חינוכי)", "מה יכול לעזור לי להתארגן לתזונה מאוזנת (תרגיל)"]}, {"name": "היגיינת שינה", "explain": "טרת היחידה היא לסייע למקבל.ת השירות להבין את השפעת השינה על הבריאות והתפקוד, ולפתח הרגלים התומכים בשינה איכותית יותר. היחידה עוסקת בדפוסי שינה, היגיינת שינה ובניית טקס שינה.", "comps": ["חלק א'", "היגיינת שינה (תוכן חינוכי)", "להכיר את השינה שלי (תרגיל)", "חלק ב'", "היגיינת שינה (תוכן חינוכי)", "לבדוק הרגלי שינה (תרגיל)", "חלק ג'", "היגיינת שינה (תוכן חינוכי)", "טקס השינה שלי (תרגיל)"]}]}, {"domain": "תקשורת ויחסים בין אישיים", "units": [{"name": "מיומנויות חברתיות ותקשורת בין אישית", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לזהות את החוזקות והאתגרים שלו.ה בתקשורת בין אישית. היחידה עוסקת בזיהוי דפוסי תקשורת במצבים שונים, בהכנה לשיחות משמעותיות וביצוע רפלקציה על חוויית השיחה.", "comps": ["חלק א'", "מיומנויות חברתיות ותקשורת בין אישית (תוכן חינוכי)", "זיהוי מיומנויות תקשורת בין אישית (תרגיל)", "חלק ב'", "מיומנויות חברתיות ותקשורת בין אישית (תוכן חינוכי)", "באילו מצבים קל לי או מאתגר לי בתקשורת בין אישית? (תרגיל)", "חלק ג'", "מיומנויות חברתיות ותקשורת בין אישית (תוכן חינוכי)", "הכנה לשיחה (תרגיל)", "חלק ד'", "מיומנויות חברתיות ותקשורת בין אישית (תוכן חינוכי)", "איך הייתה לי השיחה? (תרגיל)"]}, {"name": "למידה של תקשורת דיגיטלית", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לפתח מודעות לדפוסי השימוש בתקשורת דיגיטלית. היחידה עוסקת בפרשנות של מצבים ברשת, שימוש בטוח, וזיהוי הרגלים וגבולות התומכים בשימוש מאוזן ומודע יותר.", "comps": ["חלק א'", "למידה של תקשורת דיגיטלית (תוכן חינוכי)", "דפוסי השימוש שלי (תרגיל)", "חלק ב'", "למידה של תקשורת דיגיטלית (תוכן חינוכי)", "התקשורת הדיגיטלית שלי (תרגיל)", "חלק ג'", "למידה של תקשורת דיגיטלית (תוכן חינוכי)", "לשמור על עצמי ברשת (תרגיל)"]}, {"name": "פתרון מצבים חברתיים – מודל אפר\"ת", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות להבין ולהתמודד עם מצבים חברתיים באמצעות מודל אפר\"ת. היחידה עוסקת בזיהוי אירועים, פרשנויות, רגשות ותגובות, ובפיתוח יכולת לבחון מצבים חברתיים מזוויות שונות ולבחור תגובות מותאמות יותר.", "comps": ["חלק א'", "מודל אפר\"ת (תוכן חינוכי)", "האירוע – מה באמת קרה? (תרגיל)", "חלק ב'", "מודל אפר\"ת (תוכן חינוכי)", "פרשנויות – בודקים ראיות ופותחים אפשרויות נוספות (תרגיל)", "חלק ג'", "מודל אפר\"ת (תוכן חינוכי)", "תגובה – איך אני רוצה להגיב (תרגיל)", "חלק ד'", "מודל אפר\"ת (תוכן חינוכי)", "איך היה לי? (תרגיל)"]}, {"name": "רשת התמיכה שלי", "explain": "הכלי מסייע בזיהוי מקורות התמיכה של מקבל השירות, מה ניתן לשפר, ואיך להשתמש בהם בדרך שתעזור לו להתקדם ולהרגיש בטוח יותר", "comps": ["חלק א'", "רשת התמיכה שלי (תוכן חינוכי)", "רשת התמיכה שלי- מיפוי- תרגול", "חלק ב'", "רשת התמיכה שלי- הגדרת מטרה- תרגול", "רשת התמיכה שלי- סיכום (תוכן חינוכי)"]}, {"name": "שיחה מול גורמים רפואיים", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לפתח תקשורת פעילה ומקדמת מול גורמים רפואיים. היחידה עוסקת בהכנה לפגישה רפואית, הצגת צרכים וקשיים, שאילת שאלות והשתתפות בקבלת החלטות הנוגעות לטיפול.", "comps": ["שיחה מול גורמים רפואיים (תוכן חינוכי)", "הכנה לפגישה רפואית (תרגיל)", "סיכום פגישה רפואית (תרגיל)"]}]}, {"domain": "תעסוקה, לימודים ועיסוק משמעותי", "units": [{"name": "מצפן תעסוקתי", "explain": "מטרת היחידה היא לסייע למקבל.ת השירות לבחון כיוונים תעסוקתיים ועיסוקים משמעותיים המתאימים לו.ה. היחידה עוסקת בזיהוי תחומי עניין, כוחות ואתגרים, ובבניית צעדים ראשונים להמשך הדרך.", "comps": ["חלק א'", "מצפן תעסוקתי (תוכן חינוכי)", "בירור כיוון אישי (תרגיל)", "חלק ב'", "מצפן תעסוקתי (תוכן חינוכי)", "זיהוי כוחות ואתגרים (תרגיל)", "חלק ג'", "מצפן תעסוקתי (תוכן חינוכי)", "בניית צעדים להמשך (תרגיל)"]}, {"name": "מצפן הלמידה שלי", "explain": "כלי לזיהוי והגדרת מטרות בתחום הלמידה וההתפתחות האישית", "comps": ["מצפן הלמידה שלי (תוכן חינוכי)", "מצפן הלמידה שלי- תרגול"]}, {"name": "מתכוננים לראיון עבודה", "explain": "ביחידה זו נלמד כיצד להתכונן לראיון עבודה - מהיכרות עם התפקיד ובחינת ההתאמה אליו, דרך הכנה להצגה עצמית, ועד לתכנון יום הראיון וההגעה אליו.", "comps": ["חלק א'", "מתכוננים לראיון עבודה (תוכן חינוכי)", "מתכוננים לראיון עבודה - בחינת התאמה לתפקיד- תרגיל", "חלק ב'", "מתכוננים לראיון- הצגה עצמית (תוכן חינוכי)", "מתכוננים לראיון עבודה - הצגה עצמית- תרגול", "חלק ג'", "מתכוננים לראיון- מתארגנים ליום הראיון (תוכן חינוכי)", "מתכוננים לראיון- מתארגנים ליום הראיון- תרגיל", "טיפים ליום הראיון (תוכן חינוכי)"]}]}, {"domain": "שילוב והשתתפות בקהילה", "units": [{"name": "הכרת המשאבים בסביבה הקרובה", "explain": "כלי זה מסייע לבחון את השתלבותו של האדם בקהילה, לזהות חוזקות וצרכים, ולבנות יחד מטרות וצעדים לקידום השתתפות ושייכות", "comps": ["הכרת המשאבים בסביבה הקרובה (תוכן חינוכי)", "הכרת המשאבים בסביבה הקרובה– תרגול"]}, {"name": "שותפים לקהילה- \"יחסי שכנות ומשמעות\"", "explain": "מטרת היחידה היא לעזור למקבל השירות לזהות אילו קשרים מתאימים לו כרגע, מי האנשים שנמצאים סביבו ביומיום, ואילו צעדים קטנים יכולים לסייע לו להרגיש מחובר יותר לסביבה שבה הוא חי", "comps": ["חלק א'", "שותפים לקהילה– יחסי שכנות ומשמעות (תוכן חינוכי)", "שותפים לקהילה– תרגיל למיפוי קשרים בסביבה הקרובה", "חלק ב'", "שותפים לקהילה– תרגיל מסכם- התבוננות ולמידה"]}, {"name": "ניידות והתמצאות במרחב", "explain": "כלי זה מסייע להעריך מיומנויות ניידות והתמצאות, לזהות חסמים ומשאבים, ולתכנן צעדים לקידום עצמאות והשתתפות בקהילה", "comps": ["חלק א'", "ניידות והתמצאות במרחב (תוכן חינוכי)", "ניידות והתמצאות במרחב-תרגיל", "חלק ב'", "ניידות והתמצאות במרחב- שלבים לתרגול", "ניידות והתמצאות במרחב- תרגיל- התבוננות ולמידת מהתנסות"]}, {"name": "שימוש בשירותי קהילה", "explain": "מטרת היחידה היא לתת כלים למקבל השירות לשימוש וצריכת שירותים יומיומיים שונים בקהילה", "comps": ["חלק א'", "שימוש בשירותי קהילה (תוכן חינוכי)", "שימוש בשירותי קהילה -תרגול", "חלק ב'", "שימוש בשירותי קהילה - תרגיל- התבוננות וסיכום התהליך"]}]}]
+;
+
+// icons per domain (by name match), inline SVG paths (feather-style, stroke-based)
+const ICONS = {
+  "ניהול מחלה והחלמה": `<svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff8a2e"/></linearGradient>
+      <linearGradient id="g1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/>
+    <path d="M24 38c-1-.6-14-8.4-14-18.4C10 13.6 14.3 10 19 10c2.4 0 4.6 1.1 5.9 3 1.3-1.9 3.5-3 5.9-3 4.7 0 9.1 3.6 9.1 9.6C39.9 29.6 25 37.4 24 38z" fill="url(#g1b)"/>
+    <path d="M14 24h4.6l2-4.2 3 8 2.6-5.8h3.2l2.6 4h5" fill="none" stroke="url(#g1a)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  "תפקוד יומיומי": `<svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+      <linearGradient id="g2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff8a2e"/></linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/>
+    <path d="M24 9 8 21v3h32v-3z" fill="url(#g2b)"/>
+    <path d="M11 22h26v14a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="url(#g2a)"/>
+    <rect x="20" y="27" width="8" height="11" rx="1.4" fill="#2a5aa6"/>
+    <circle cx="26.4" cy="32.5" r="0.9" fill="#ffb46b"/>
+  </svg>`,
+  "אורח חיים בריא": `<svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/>
+    <path d="M24 16c-4-5-11-3.6-13 1.4-2.4 6 2.6 15.4 13 20.6 10.4-5.2 15.4-14.6 13-20.6-2-5-9-6.4-13-1.4z" fill="url(#g3a)"/>
+    <path d="M24 16c0-3 1.4-5.4 4-6.8" fill="none" stroke="#ff8a2e" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M15 22c2.6 0 5 1 6.6 3" fill="none" stroke="#2a5aa6" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+  </svg>`,
+  "תקשורת ויחסים בין אישיים": `<svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+      <linearGradient id="g4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff8a2e"/></linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/>
+    <path d="M9 15h22a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H19l-6 5v-5h-4a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="url(#g4a)"/>
+    <path d="M30 21h7a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-1v4l-4.4-4H30a2.5 2.5 0 0 1-2.5-2.5" fill="url(#g4b)"/>
+    <circle cx="16" cy="21.5" r="1.4" fill="#2a5aa6"/>
+    <circle cx="21" cy="21.5" r="1.4" fill="#2a5aa6"/>
+    <circle cx="26" cy="21.5" r="1.4" fill="#2a5aa6"/>
+  </svg>`,
+  "תעסוקה, לימודים ועיסוק משמעותי": `<svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+      <linearGradient id="g5b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff8a2e"/></linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/>
+    <path d="M17 16h14a2 2 0 0 1 2 2v2H15v-2a2 2 0 0 1 2-2z" fill="#2a5aa6"/>
+    <rect x="9" y="19" width="30" height="17" rx="3" fill="url(#g5a)"/>
+    <rect x="20" y="24" width="8" height="6" rx="1.3" fill="url(#g5b)"/>
+  </svg>`,
+  "שילוב והשתתפות בקהילה": `<svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g6a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+      <linearGradient id="g6b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff8a2e"/></linearGradient>
+    </defs>
+    <circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/>
+    <circle cx="17" cy="18" r="5" fill="url(#g6a)"/>
+    <path d="M8 37c0-5.5 4-9 9-9s9 3.5 9 9" fill="url(#g6a)"/>
+    <circle cx="32" cy="20" r="4" fill="url(#g6b)"/>
+    <path d="M25 37c.4-4.6 3.4-7.6 7.5-7.6s7 3 7.5 7.6" fill="url(#g6b)"/>
+  </svg>`,
+};
+const GENERIC_ICON = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#2a5aa6" opacity="0.35"/><circle cx="24" cy="24" r="10" fill="#ffffff"/></svg>`;
+
+const introUnit = RAW_DATA.find(d => d.domain.includes('כללי'));
+const domains = RAW_DATA.filter(d => !d.domain.includes('כללי'));
+
+const domainGrid = document.getElementById('domainGrid');
+domains.forEach((d, idx) => {
+  const card = document.createElement('div');
+  card.className = 'domain-card';
+  card.innerHTML = `
+    <div class="corner-dot"></div>
+    <div class="icon-wrap">${ICONS[d.domain] || GENERIC_ICON}</div>
+    <h3>${d.domain}</h3>
+    <div class="count"><b>${d.units.length}</b> יחידות</div>
+  `;
+  card.addEventListener('click', () => openDomain(idx));
+  domainGrid.appendChild(card);
+});
+
+document.getElementById('introCard').addEventListener('click', () => openDomain(-1));
+
+const homeView = document.getElementById('homeView');
+const unitsView = document.getElementById('unitsView');
+const backBtn = document.getElementById('backBtn');
+const unitList = document.getElementById('unitList');
+const unitsTitle = document.getElementById('unitsTitle');
+const unitsSubtitle = document.getElementById('unitsSubtitle');
+const unitsIcon = document.getElementById('unitsIcon');
+
+function openDomain(idx){
+  let d;
+  if(idx === -1){
+    d = introUnit;
+    unitsIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
+  } else {
+    d = domains[idx];
+    unitsIcon.innerHTML = ICONS[d.domain] || GENERIC_ICON;
+  }
+  unitsTitle.textContent = d.domain.replace('כללי- ','כללי — ');
+  unitsSubtitle.textContent = d.units.length + ' יחידות תוכן בתחום זה';
+  unitList.innerHTML = '';
+  d.units.forEach((u, i) => {
+    const row = document.createElement('div');
+    row.className = 'unit-row';
+    row.innerHTML = `
+      <div class="unit-index">${i+1}</div>
+      <div class="unit-name">${u.name}</div>
+      <div class="unit-actions">
+        <button class="btn btn-explain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          הסבר
+        </button>
+        <button class="btn btn-comps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          רכיבי היחידה
+        </button>
+      </div>
+    `;
+    row.querySelector('.btn-explain').addEventListener('click', () => openModal('explain', d.domain, u));
+    row.querySelector('.btn-comps').addEventListener('click', () => openModal('comps', d.domain, u));
+    unitList.appendChild(row);
+  });
+  homeView.classList.remove('active');
+  unitsView.classList.add('active');
+  backBtn.style.display = 'flex';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+backBtn.addEventListener('click', () => {
+  unitsView.classList.remove('active');
+  homeView.classList.add('active');
+  backBtn.style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+const overlay = document.getElementById('overlay');
+const modalTag = document.getElementById('modalTag');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+function openModal(type, domainName, unit){
+  if(type === 'explain'){
+    modalTag.textContent = domainName + ' · הסבר על היחידה';
+    modalTitle.textContent = unit.name;
+    modalBody.innerHTML = `<p>${unit.explain || 'אין הסבר זמין ליחידה זו.'}</p>`;
+  } else {
+    modalTag.textContent = domainName + ' · רכיבי היחידה';
+    modalTitle.textContent = unit.name;
+    if(unit.comps && unit.comps.length){
+      modalBody.innerHTML = '<ul class="comps-list">' +
+        unit.comps.map(c => {
+          const isSection = /^(חלק|שלב|לפני הארוחה|אחרי הארוחה)/.test(c.trim());
+          return `<li class="${isSection ? 'section' : ''}">${c}</li>`;
+        }).join('') +
+        '</ul>';
+    } else {
+      modalBody.innerHTML = '<p>לא נמצאו רכיבים ליחידה זו.</p>';
+    }
+  }
+  overlay.classList.add('active');
+}
+document.getElementById('modalClose').addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.classList.remove('active'); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') overlay.classList.remove('active'); });
+</script>
+
+</body>
+</html>
